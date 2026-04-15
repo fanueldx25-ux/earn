@@ -1,0 +1,53 @@
+{
+  "users": [
+    {
+      "id": "VIG-IIVEZD",
+      "name": "Fanuel DX",
+      "username": "fanuel@gmail.com",
+      "email": "fanuel",
+      "password": "$2b$10$iwGnMYS6313MaQhEfjQFDeo2K7wnBntCx7L6mKGdb1CzGk6zJafBi",
+      "balance": 0,
+      "isActivated": true,
+      "refBy": null,
+      "completedTasks": [
+        "t1"
+      ],
+      "createdAt": "2026-04-15T14:58:11.149Z"
+    },
+    {
+      "id": "VIG-A3SJ",
+      "name": "Fanuel DX",
+      "username": "fanueldx@gmail.com",
+      "email": "fanueldx",
+      "password": "12345",
+      "balance": 500,
+      "isActivated": true,
+      "refBy": null,
+      "completedTasks": [
+        "t1"
+      ],
+      "createdAt": "2026-04-15T15:00:58.636Z"
+    }
+  ],
+  "tasks": [],
+  "transactions": [
+    {
+      "id": "TX1776265272706",
+      "userId": "VIG-A3SJ",
+      "type": "PAYMENT",
+      "amount": 2500,
+      "txRef": "12456",
+      "status": "APPROVED",
+      "createdAt": "2026-04-15T15:01:12.706Z"
+    },
+    {
+      "id": "TK1776265918875",
+      "userId": "VIG-A3SJ",
+      "type": "TASK_REWARD",
+      "title": "Join WhatsApp Channel",
+      "amount": 500,
+      "status": "APPROVED",
+      "createdAt": "2026-04-15T15:11:58.875Z"
+    }
+  ]
+}
