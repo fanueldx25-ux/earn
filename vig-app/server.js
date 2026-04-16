@@ -208,7 +208,7 @@ app.get('/api/admin/tasks', (req, res) => {
     res.json(readDB().tasks);
 });
 
-app.post('/api/admin/add-task', (req, res) => {
+app.post('/api/admin/task', (req, res) => {
     const db = readDB();
     const newTask = { 
         id: 'T' + Date.now(), 
