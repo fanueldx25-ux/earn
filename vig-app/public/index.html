@@ -76,6 +76,11 @@
             background: rgba(16, 185, 129, 0.2);
             border-radius: 10px;
         }
+
+        #activation-gate.hidden {
+            display: none !important;
+            pointer-events: none;
+        }
     </style>
 </head>
 
@@ -83,82 +88,62 @@
 
     <!-- AUTH SECTION -->
     <div id="auth-gate" class="fixed inset-0 z-[100] bg-slate-950 flex items-center justify-center p-6">
-        <div class="w-full max-w-sm space-y-8">
+
+        <div class="w-full max-w-sm space-y-6 liquid-glass p-6 rounded-[2rem]">
+
             <div class="text-center">
-                <div
-                    class="h-20 w-20 bg-emerald-500/20 rounded-[2rem] flex items-center justify-center mx-auto mb-6 liquid-glass">
+                <div class="h-20 w-20 bg-emerald-500/20 rounded-[2rem] flex items-center justify-center mx-auto mb-4">
                     <span class="text-3xl font-black text-emerald-500">V</span>
                 </div>
-                <h1 class="text-4xl font-black tracking-tighter">VIG<span class="text-emerald-500">.</span>PRO</h1>
-                <p id="auth-toggle-msg" class="text-slate-500 text-sm mt-2">The next generation of earning.</p>
+                <h1 class="text-3xl font-black">VIG<span class="text-emerald-500">.PRO</span></h1>
+                <p id="auth-toggle-msg" class="text-slate-400 text-sm mt-1">The next generation of earning.</p>
             </div>
 
-            <div id="reg-fields" class="space-y-4">
-                <input id="reg-name" type="text" placeholder="Full Name"
-                    class="w-full p-4 rounded-2xl outline-none focus:border-emerald-500/50">
-                <input id="reg-user" type="text" placeholder="Username"
-                    class="w-full p-4 rounded-2xl outline-none focus:border-emerald-500/50">
-            </div>
-            <div class="space-y-4">
-                <input id="auth-login-key" type="text" placeholder="Email or Username"
-                    class="w-full p-4 rounded-2xl outline-none focus:border-emerald-500/50">
-                <input id="auth-pass" type="password" placeholder="Password"
-                    class="w-full p-4 rounded-2xl outline-none focus:border-emerald-500/50">
+            <div id="reg-fields" class="space-y-3">
+                <input id="reg-name" type="text" placeholder="Full Name" class="w-full p-3 rounded-xl">
+                <input id="reg-user" type="text" placeholder="Username" class="w-full p-3 rounded-xl">
             </div>
 
-            <button onclick="submitAuth()"
-                class="w-full bg-emerald-500 text-slate-950 p-5 rounded-2xl font-black text-lg shadow-xl shadow-emerald-500/20 active:scale-95 transition-transform">Get
-                Started</button>
-            <p onclick="toggleAuthMode()" class="text-center text-slate-400 text-sm cursor-pointer" id="auth-switcher">
-                Existing user? <span class="text-emerald-500 font-bold">Sign In</span></p>
+            <input id="auth-login-key" type="text" placeholder="Email or Username" class="w-full p-3 rounded-xl">
+            <input id="auth-pass" type="password" placeholder="Password" class="w-full p-3 rounded-xl">
+
+            <button onclick="submitAuth()" class="w-full bg-emerald-500 text-black p-3 rounded-xl font-bold">
+                Continue
+            </button>
+
+            <p onclick="toggleAuthMode()" id="auth-switcher" class="text-center text-sm text-slate-400 cursor-pointer">
+                Existing user? <span class="text-emerald-500">Sign In</span>
+            </p>
+
         </div>
     </div>
 
     <!-- ACTIVATION GATE -->
-    <!-- ACTIVATION GATE -->
     <div id="activation-gate"
-        class="fixed inset-0 z-[90] bg-slate-950/95 backdrop-blur-xl flex items-center justify-center p-6 hidden">
+        class="fixed inset-0 z-[90] bg-black/70 backdrop-blur-xl hidden items-center justify-center p-6">
 
-        <div class="w-full max-w-md liquid-glass p-6 rounded-[2rem] space-y-6">
+        <div class="w-full max-w-md liquid-glass p-6 rounded-[2rem] space-y-5">
 
-            <div class="text-center">
-                <h2 class="text-2xl font-black">Activate Account</h2>
-                <p class="text-slate-400 text-sm mt-1">Complete payment to unlock your dashboard</p>
-            </div>
+            <h2 class="text-xl font-black text-center">Activate Account</h2>
 
-            <!-- PAYMENT DETAILS -->
-            <div class="p-4 bg-emerald-500/10 rounded-2xl border border-emerald-500/20">
-                <p class="text-[10px] font-bold text-emerald-500 uppercase mb-2">Payment Details (MOMO / OM)</p>
+            <!-- PAYMENT -->
+            <div class="bg-emerald-500/10 p-4 rounded-xl">
+                <p class="text-xs text-emerald-500 mb-2">Payment Details</p>
+                <p class="text-sm font-bold">ENJOH MUNDU LOVELINE</p>
 
-                <div class="mb-2">
-                    <p class="text-[10px] text-slate-500 uppercase">Account Name</p>
-                    <p class="text-sm font-bold text-white">ENJOH MUNDU LOVELINE</p>
-                </div>
-
-                <div class="flex items-center justify-between bg-slate-900/50 p-3 rounded-xl border border-white/5">
-                    <div>
-                        <p class="text-[10px] text-slate-500 uppercase">Number</p>
-                        <p id="payment-number" class="text-xl font-mono font-bold tracking-wider text-emerald-400">
-                            678899829</p>
-                    </div>
-                    <button onclick="copyNumber()" class="bg-emerald-500 text-slate-950 p-2 rounded-lg">
+                <div class="flex justify-between items-center mt-2">
+                    <span id="payment-number" class="text-lg font-mono text-emerald-400">678899829</span>
+                    <button onclick="copyNumber()" class="bg-emerald-500 px-3 py-1 rounded-lg text-black text-xs">
                         Copy
                     </button>
                 </div>
             </div>
 
-            <!-- USER INPUT -->
-            <div class="space-y-3">
-                <input id="tx-ref" type="text" placeholder="Transaction ID"
-                    class="w-full p-4 rounded-2xl outline-none focus:border-emerald-500/50">
+            <!-- INPUT -->
+            <input id="tx-ref" type="text" placeholder="Transaction ID" class="w-full p-3 rounded-xl">
+            <input id="tx-note" type="text" placeholder="Sender Name (optional)" class="w-full p-3 rounded-xl">
 
-                <input id="tx-note" type="text" placeholder="Reference / Sender Name (optional)"
-                    class="w-full p-4 rounded-2xl outline-none focus:border-emerald-500/50">
-            </div>
-
-            <!-- SUBMIT -->
-            <button onclick="submitPayment()"
-                class="w-full bg-emerald-500 text-slate-950 p-4 rounded-2xl font-black active:scale-95 transition-transform">
+            <button onclick="submitPayment()" class="w-full bg-emerald-500 p-3 rounded-xl font-bold text-black">
                 Submit Payment
             </button>
 
@@ -175,34 +160,34 @@
                 <h2 id="display-username" class="text-xl font-bold">@username</h2>
             </div>
 
-            <div class="flex items-center gap-3">
-                <button onclick="toggleNotifications()"
-                    class="h-12 w-12 liquid-glass rounded-2xl flex items-center justify-center relative active:scale-90 transition-transform">
-                    <span class="text-xl">🔔</span>
-                    <span id="notif-badge"
-                        class="absolute top-3 right-3 h-2 w-2 bg-red-500 rounded-full border border-slate-950 hidden"></span>
-                </button>
+            <button onclick="toggleNotifications()" 
+                class="h-10 w-10 flex items-center justify-center rounded-full bg-white/5 hover:bg-emerald-500/20 text-slate-400 hover:text-emerald-400 transition-all">
+                <i class="fa-solid fa-bell"></i>
+            </button>
 
-                <div class="h-12 w-12 liquid-glass rounded-2xl flex items-center justify-center border-emerald-500/20">
-                    <span class="text-emerald-500">✨</span>
-                </div>
-            </div>
+           <div id="notif-panel"
+    class="fixed inset-y-0 right-0 w-full max-w-[320px] bg-slate-950/95 backdrop-blur-2xl z-[60]
+    translate-x-full transition-transform duration-300 ease-in-out border-l border-white/10 shadow-2xl">
 
-            <div id="notif-panel"
-                class="fixed inset-y-0 right-0 w-full max-w-[320px] bg-slate-950/95 backdrop-blur-2xl z-[60] translate-x-full transition-transform duration-300 ease-in-out border-l border-white/10 shadow-2xl hidden">
-                <div class="p-6 h-full flex flex-col">
-                    <div class="flex justify-between items-center mb-8">
-                        <h3 class="text-xl font-black italic tracking-tighter uppercase">Activity<br><span
-                                class="gradient-text">Log</span></h3>
-                        <button onclick="toggleNotifications()"
-                            class="h-10 w-10 flex items-center justify-center rounded-full bg-white/5 text-slate-400">✕</button>
-                    </div>
+    <div class="p-6 h-full flex flex-col">
 
-                    <div id="notif-list" class="flex-1 overflow-y-auto space-y-4 pr-2 custom-scrollbar">
-                        <p class="text-center text-slate-600 text-xs py-20">No recent activity found.</p>
-                    </div>
-                </div>
-            </div>
+        <div class="flex justify-between items-center mb-8">
+            <h3 class="text-xl font-black italic tracking-tighter uppercase">
+                Activity<br><span class="gradient-text">Log</span>
+            </h3>
+
+            <button onclick="toggleNotifications()"
+                class="h-10 w-10 flex items-center justify-center rounded-full bg-white/5 text-slate-400">
+                ✕
+            </button>
+        </div>
+
+        <div id="notif-list" class="flex-1 overflow-y-auto space-y-4 pr-2 custom-scrollbar">
+            <p class="text-center text-slate-600 text-xs py-20">No recent activity found.</p>
+        </div>
+
+    </div>
+</div>
         </header>
 
         <main class="px-6 space-y-8 mt-4">
@@ -282,129 +267,258 @@
 
             <!-- TEAM VIEW -->
             <section id="view-team" class="view hidden space-y-6">
-                <h3 class="text-3xl font-black italic tracking-tighter uppercase">Your<br><span
-                        class="gradient-text">Network</span></h3>
-                <div class="liquid-glass p-8 rounded-[2.5rem] text-center space-y-6">
-                    <div
-                        class="h-24 w-24 bg-emerald-500/10 rounded-full flex items-center justify-center mx-auto border border-emerald-500/20">
-                        <span class="text-4xl">🚀</span>
+
+                <h3 class="text-3xl font-black italic tracking-tighter uppercase">
+                    Account<br><span class="gradient-text">Center</span>
+                </h3>
+
+                <!-- PROFILE CARD -->
+                <div class="liquid-glass p-6 rounded-[2rem] space-y-4">
+                    <p class="text-xs text-slate-500 uppercase">Account Info</p>
+
+                    <div class="flex justify-between">
+                        <span class="text-slate-400 text-sm">Username</span>
+                        <span id="acc-username" class="font-bold">@user</span>
                     </div>
-                    <div>
-                        <h4 class="text-xl font-bold mb-2">Refer & Earn</h4>
-                        <p class="text-slate-400 text-sm leading-relaxed">Get <span class="text-white font-bold">1,000
-                                XAF</span> for every user who joins and activates via your link.</p>
+
+                    <div class="flex justify-between">
+                        <span class="text-slate-400 text-sm">User ID</span>
+                        <span id="acc-id" class="font-bold">VIG-XXXX</span>
                     </div>
-                    <button onclick="copyRefLink()"
-                        class="w-full bg-emerald-500 text-slate-950 p-4 rounded-2xl font-black">Copy Invitation
-                        Link</button>
+
+                    <div class="flex justify-between">
+                        <span class="text-slate-400 text-sm">Balance</span>
+                        <span id="acc-balance" class="font-bold text-emerald-400">0 XAF</span>
+                    </div>
                 </div>
+
+                <!-- REFERRAL -->
+                <div class="liquid-glass p-6 rounded-[2rem] text-center space-y-4">
+                    <h4 class="font-bold text-lg">Refer & Earn</h4>
+                    <p class="text-slate-400 text-sm">
+                        Earn <span class="text-white font-bold">1,000 XAF</span> per referral activation.
+                    </p>
+
+                    <button onclick="copyRefLink()"
+                        class="w-full bg-emerald-500 text-slate-950 p-3 rounded-xl font-bold">
+                        Copy Invitation Link
+                    </button>
+                </div>
+
+                <!-- ACCOUNT ACTIONS -->
+                <div class="liquid-glass p-6 rounded-[2rem] space-y-4">
+                    <p class="text-xs text-slate-500 uppercase">Account Actions</p>
+
+                    <button onclick="switchAccount()" class="w-full bg-white/5 p-3 rounded-xl text-sm">
+                        🔄 Switch Account
+                    </button>
+
+                    <button onclick="logoutUser()" class="w-full bg-red-500/20 text-red-400 p-3 rounded-xl text-sm">
+                        🚪 Logout
+                    </button>
+                </div>
+
+                <!-- INFO LINKS -->
+                <div class="liquid-glass p-6 rounded-[2rem] space-y-4">
+                    <p class="text-xs text-slate-500 uppercase">Information</p>
+
+                    <button onclick="showTerms()" class="w-full text-left text-sm">
+                        📜 Terms & Conditions
+                    </button>
+
+                    <button onclick="showAbout()" class="w-full text-left text-sm">
+                        ℹ️ About Us
+                    </button>
+
+                    <button onclick="contactSupport()" class="w-full text-left text-sm">
+                        💬 Customer Support
+                    </button>
+                </div>
+
             </section>
         </main>
 
         <!-- NAVIGATION -->
         <nav
-            class="fixed bottom-6 left-6 right-6 h-20 liquid-glass rounded-[2rem] flex items-center justify-around px-4 z-50">
-            <button onclick="showView('home')"
-                class="nav-item flex flex-col items-center gap-1 opacity-50 active-nav transition-all" id="nav-home">
-                <i class="fa-solid fa-house text-lg"></i>
-                <span class="text-[9px] font-bold uppercase tracking-wider">Home</span>
+            class="fixed bottom-6 left-6 right-6 h-20 liquid-glass rounded-[2rem] flex justify-around items-center z-50">
+
+            <button onclick="showView('home')" id="nav-home" class="nav-item flex flex-col items-center">
+                <i class="fa-solid fa-house"></i>
+                <span class="text-xs">Home</span>
             </button>
 
-            <button onclick="showView('tasks')"
-                class="nav-item flex flex-col items-center gap-1 opacity-50 transition-all" id="nav-tasks">
-                <i class="fa-solid fa-list-check text-lg"></i>
-                <span class="text-[9px] font-bold uppercase tracking-wider">Tasks</span>
+            <button onclick="showView('tasks')" id="nav-tasks" class="nav-item flex flex-col items-center">
+                <i class="fa-solid fa-list-check"></i>
+                <span class="text-xs">Tasks</span>
             </button>
 
-            <button onclick="showView('withdraw')"
-                class="nav-item flex flex-col items-center gap-1 opacity-50 transition-all" id="nav-withdraw">
-                <i class="fa-solid fa-wallet text-lg"></i>
-                <span class="text-[9px] font-bold uppercase tracking-wider">Wallet</span>
+            <button onclick="showView('withdraw')" id="nav-withdraw" class="nav-item flex flex-col items-center">
+                <i class="fa-solid fa-wallet"></i>
+                <span class="text-xs">Wallet</span>
             </button>
 
-            <button onclick="showView('team')"
-                class="nav-item flex flex-col items-center gap-1 opacity-50 transition-all" id="nav-team">
-                <i class="fa-solid fa-gem text-lg"></i>
-                <span class="text-[9px] font-bold uppercase tracking-wider">Team</span>
+            <button onclick="showView('team')" id="nav-team" class="nav-item flex flex-col items-center">
+                <i class="fa-solid fa-gem"></i>
+                <span class="text-xs">Team</span>
             </button>
+
         </nav>
-
         <script>
             let isLoginMode = false;
             let userData = null;
+            let notifInterval = null;
+
+            /* ================= AUTH ================= */
 
             function toggleAuthMode() {
                 isLoginMode = !isLoginMode;
-                document.getElementById('reg-fields').classList.toggle('hidden', isLoginMode);
-                document.getElementById('auth-toggle-msg').innerText = isLoginMode ? 'Enter your credentials' : 'The next generation of earning.';
-                document.getElementById('auth-switcher').innerHTML = isLoginMode ? "New here? <span class='text-emerald-500 font-bold'>Register</span>" : "Existing user? <span class='text-emerald-500 font-bold'>Sign In</span>";
+
+                const regFields = document.getElementById('reg-fields');
+                const msg = document.getElementById('auth-toggle-msg');
+                const switcher = document.getElementById('auth-switcher');
+
+                if (regFields) regFields.classList.toggle('hidden', isLoginMode);
+
+                if (msg) {
+                    msg.innerText = isLoginMode
+                        ? 'Enter your credentials'
+                        : 'The next generation of earning.';
+                }
+
+                if (switcher) {
+                    switcher.innerHTML = isLoginMode
+                        ? "New here? <span class='text-emerald-500 font-bold'>Register</span>"
+                        : "Existing user? <span class='text-emerald-500 font-bold'>Sign In</span>";
+                }
             }
 
             async function submitAuth() {
                 const emailOrUser = document.getElementById('auth-login-key').value;
                 const password = document.getElementById('auth-pass').value;
 
+                if (!emailOrUser || !password) {
+                    return Swal.fire('Error', 'All fields required', 'warning');
+                }
+
                 try {
                     const endpoint = isLoginMode ? '/api/auth/login' : '/api/auth/register';
-                    const body = isLoginMode ? { loginKey: emailOrUser, password } : {
-                        name: document.getElementById('reg-name').value,
-                        username: document.getElementById('reg-user').value,
-                        email: emailOrUser,
-                        password,
-                        refBy: new URLSearchParams(window.location.search).get('ref')
-                    };
+
+                    const body = isLoginMode
+                        ? { loginKey: emailOrUser, password }
+                        : {
+                            name: document.getElementById('reg-name').value,
+                            username: document.getElementById('reg-user').value,
+                            email: emailOrUser,
+                            password,
+                            refBy: new URLSearchParams(window.location.search).get('ref')
+                        };
 
                     const res = await fetch(endpoint, {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify(body)
                     });
+
                     const data = await res.json();
+
                     if (data.success) {
                         localStorage.setItem('vig_uid', data.userId);
-                        checkSession();
+                        await checkSession();
                     } else {
-                        Swal.fire({ icon: 'error', title: 'Oops...', text: data.message, background: '#0f172a', color: '#fff' });
+                        Swal.fire('Error', data.message || 'Failed', 'error');
                     }
-                } catch (e) {
+
+                } catch (err) {
                     Swal.fire('Error', 'Server connection failed', 'error');
                 }
             }
+
+            /* ================= SESSION ================= */
 
             async function checkSession() {
                 const uid = localStorage.getItem('vig_uid');
                 if (!uid) return;
 
-                const res = await fetch(`/api/user/${uid}`);
-                if (!res.ok) { localStorage.clear(); return; }
+                try {
+                    const res = await fetch(`/api/user/${uid}`);
+                    if (!res.ok) {
+                        localStorage.clear();
+                        return;
+                    }
 
-                userData = await res.json();
-                document.getElementById('auth-gate').classList.add('hidden');
+                    userData = await res.json();
 
-                if (!userData.isActivated) {
-                    document.getElementById('activation-gate').classList.remove('hidden');
-                } else {
-                    document.getElementById('activation-gate').classList.add('hidden');
-                    document.getElementById('app-content').classList.remove('hidden');
-                    updateUI();
-                    loadTasks();
-                    loadHistory();
+                    const authGate = document.getElementById('auth-gate');
+                    const activationGate = document.getElementById('activation-gate');
+                    const appContent = document.getElementById('app-content');
+
+                    if (authGate) authGate.classList.add('hidden');
+
+                    if (!userData.isActivated) {
+                        if (activationGate) {
+                            activationGate.classList.remove('hidden');
+                            activationGate.style.display = "flex";
+                        }
+                        if (appContent) appContent.classList.add('hidden');
+
+                        stopLiveNotifications();
+                    } else {
+                        if (activationGate) {
+                            activationGate.classList.add('hidden');
+                            activationGate.style.display = "none";
+                        }
+
+                        if (appContent) appContent.classList.remove('hidden');
+
+                        updateUI();
+                        loadTasks();
+                        loadHistory();
+                        startLiveNotifications();
+                    }
+
+                } catch (err) {
+                    console.error("Session error:", err);
                 }
             }
 
+            /* ================= UI UPDATE ================= */
+
             function updateUI() {
-                document.getElementById('bal-text').innerHTML = `${userData.balance.toLocaleString()} <span class="text-xl text-slate-500 font-medium">XAF</span>`;
-                document.getElementById('display-username').innerText = `@${userData.username}`;
-                document.getElementById('display-shortid').innerText = userData.id;
-                document.getElementById('ref-count').innerText = userData.referrals;
+                if (!userData) return;
+
+                const setText = (id, value) => {
+                    const el = document.getElementById(id);
+                    if (el) el.innerText = value;
+                };
+
+                const setHTML = (id, value) => {
+                    const el = document.getElementById(id);
+                    if (el) el.innerHTML = value;
+                };
+
+                setHTML(
+                    'bal-text',
+                    `${Number(userData.balance || 0).toLocaleString()} <span class="text-xl text-slate-500">XAF</span>`
+                );
+
+                setText('display-username', `@${userData.username || 'user'}`);
+                setText('display-shortid', userData.id || 'N/A');
+                setText('ref-count', userData.referrals || 0);
+
+                // optional account page (safe)
+                setText('acc-username', `@${userData.username || 'user'}`);
+                setText('acc-id', userData.id || 'N/A');
+                setText('acc-balance', `${Number(userData.balance || 0).toLocaleString()} XAF`);
             }
 
+            /* ================= PAYMENT ================= */
+
             async function submitPayment() {
-                const txRef = document.getElementById('tx-ref').value;
-                const note = document.getElementById('tx-note').value;
+                const txRef = document.getElementById('tx-ref')?.value;
+                const note = document.getElementById('tx-note')?.value;
 
                 if (!txRef) {
-                    return Swal.fire('Required', 'Enter your Transaction ID', 'warning');
+                    return Swal.fire('Required', 'Enter Transaction ID', 'warning');
                 }
 
                 try {
@@ -421,230 +535,283 @@
                     const data = await res.json();
 
                     if (data.success) {
-                        Swal.fire({
-                            title: 'Submitted',
-                            text: 'Verification in progress...',
-                            icon: 'success',
-                            background: '#0f172a',
-                            color: '#fff'
-                        });
+                        Swal.fire('Submitted', 'Waiting for approval...', 'success');
+                        setTimeout(checkSession, 2000);
                     } else {
                         Swal.fire('Error', data.message || 'Failed', 'error');
                     }
 
-                } catch (err) {
+                } catch {
                     Swal.fire('Error', 'Server error', 'error');
                 }
             }
 
+            /* ================= TASKS ================= */
+
+            /**
+             * Loads available tasks from the server and updates both the main tasks list and the home preview.
+             * Fetches tasks from '/api/tasks', generates HTML for each, and injects them into the appropriate containers.
+             */
             async function loadTasks() {
                 try {
                     const res = await fetch('/api/tasks');
-
-                    if (!res.ok) {
-                        console.error('Tasks fetch failed:', res.status);
-                        return;
-                    }
-
                     const tasks = await res.json();
 
-                    console.log("TASKS:", tasks); // DEBUG
-
-                    if (!tasks.length) {
-                        document.getElementById('task-list').innerHTML = '<p>No tasks available</p>';
-                        return;
-                    }
-
-                    const taskHtml = tasks.map(t => `
-            <div class="liquid-glass p-5 rounded-3xl flex items-center justify-between border-l-4 border-emerald-500">
-                <div>
-                    <h5 class="font-bold text-sm">${t.title}</h5>
-                    <p class="text-emerald-500 font-black text-xs">+${t.reward} XAF</p>
-                </div>
-                <button onclick="claimTask('${t.link}', '${t.id}')" class="bg-emerald-500 text-slate-950 px-5 py-2 rounded-xl font-bold text-xs">
-                    Go
-                </button>
+                    // Limit to first 20 tasks for performance
+                    const html = tasks.slice(0, 20).map(t => `
+        <div class="liquid-glass p-5 rounded-3xl flex justify-between items-center">
+            <div>
+                <h5 class="font-bold">${t.title}</h5>
+                <p class="text-emerald-500 text-xs">+${t.reward} XAF</p>
             </div>
+            <button onclick="claimTask('${t.link}','${t.id}')"
+                class="bg-emerald-500 text-slate-950 px-4 py-2 rounded-xl text-xs font-bold">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i> Go
+            </button>
+        </div>
         `).join('');
 
-                    document.getElementById('task-list').innerHTML = taskHtml;
-                    document.getElementById('home-tasks').innerHTML = taskHtml;
+                    const taskList = document.getElementById('task-list');
+                    const homeTasks = document.getElementById('home-tasks');
 
-                } catch (err) {
-                    console.error("Task load error:", err);
+                    if (taskList) taskList.innerHTML = html;
+                    if (homeTasks) homeTasks.innerHTML = html;
+
+                } catch (e) {
+                    console.error(e);
                 }
             }
 
             async function claimTask(link, id) {
                 window.open(link, '_blank');
-                const result = await Swal.fire({
-                    title: 'Confirm Completion',
-                    text: "Did you finish the task requirements?",
+
+                const confirm = await Swal.fire({
+                    title: 'Confirm completion?',
                     icon: 'question',
-                    showCancelButton: true,
-                    confirmButtonColor: '#10b981',
-                    background: '#0f172a',
-                    color: '#fff'
+                    showCancelButton: true
                 });
-                if (result.isConfirmed) {
-                    const res = await fetch('/api/complete-task', {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({ userId: userData.id, taskId: id })
-                    });
-                    if (res.ok) {
-                        Swal.fire({ title: 'Reward Added!', icon: 'success', timer: 1500, showConfirmButton: false });
-                        checkSession();
-                    } else {
-                        Swal.fire('Failed', 'You might have already claimed this task', 'error');
-                    }
-                }
+
+                if (!confirm.isConfirmed) return;
+
+                await fetch('/api/complete-task', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ userId: userData.id, taskId: id })
+                });
+
+                checkSession();
             }
 
-            async function loadHistory() {
-                if (!userData) return;
+           /* ==========================================================================
+   VIG NETWORK CORE LOGIC - 2026 EDITION
+   ========================================================================== */
 
-                try {
-                    const res = await fetch(`/api/user/history/${userData.id}`);
-                    const history = await res.json();
+let lastKnownHistoryCount = 0;
 
-                    const container = document.getElementById('user-history');
+/* ================= HISTORY ================= */
 
-                    if (!history.length) {
-                        container.innerHTML = '<p class="text-center text-slate-600 text-xs py-10">No recent activity</p>';
-                        return;
-                    }
+async function loadHistory() {
+    if (!userData || !userData.id) return;
+    
+    try {
+        const res = await fetch(`/api/user/history/${userData.id}`);
+        const history = await res.json();
+        
+        // Update both the main history view and the notification list
+        const containers = ['user-history', 'notif-list'];
+        
+        containers.forEach(id => {
+            const el = document.getElementById(id);
+            if (!el) return;
 
-                    container.innerHTML = history.map(t => {
-                        let statusStyle = "bg-amber-500/20 text-amber-500";
-                        if (t.status === 'APPROVED') statusStyle = "bg-emerald-500/20 text-emerald-500";
-                        if (t.status === 'DECLINED') statusStyle = "bg-red-500/20 text-red-500";
+            if (!history || history.length === 0) {
+                el.innerHTML = `<div class="py-10 text-center opacity-50 text-xs uppercase tracking-widest">No Activity Found</div>`;
+                return;
+            }
 
-                        let icon = "💰";
-                        let displayTitle = t.type;
-                        if (t.type === 'TASK_REWARD') { icon = "✅"; displayTitle = t.title || "Task Completed"; }
-                        if (t.type === 'PAYMENT') { icon = "⚡"; displayTitle = "Activation Fee"; }
-                        if (t.type === 'WITHDRAWAL') { icon = "🏧"; displayTitle = "Withdrawal Request"; }
-
-                        return `
-                <div class="liquid-glass p-4 rounded-2xl flex justify-between items-center mb-3">
-                    <div class="flex items-center gap-3">
-                        <div class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-lg">
-                            ${icon}
-                        </div>
-                        <div>
-                            <p class="font-bold text-sm text-white">${displayTitle}</p>
-                            <p class="text-[10px] text-slate-500">${new Date(t.createdAt).toLocaleDateString()}</p>
-                        </div>
+            // Create HTML for history items (Newest First)
+            el.innerHTML = [...history].reverse().map(t => `
+                <div class="liquid-glass p-4 rounded-2xl flex justify-between items-center border border-white/5 mb-2 animate-in fade-in slide-in-from-bottom-2">
+                    <div class="flex flex-col">
+                        <span class="text-[10px] font-black uppercase text-slate-500">${new Date(t.createdAt).toLocaleDateString()}</span>
+                        <span class="text-sm font-bold text-white">${t.type.replace('_', ' ')}</span>
                     </div>
                     <div class="text-right">
-                        <p class="font-black text-sm ${t.type === 'WITHDRAWAL' ? 'text-slate-300' : 'text-emerald-500'}">
-                            ${t.type === 'WITHDRAWAL' ? '-' : '+'}${t.amount.toLocaleString()}
-                        </p>
-                        <span class="text-[9px] px-2 py-0.5 rounded-full font-bold ${statusStyle}">
-                            ${t.status}
+                        <span class="block text-sm font-black ${t.amount >= 0 ? 'text-emerald-400' : 'text-red-400'}">
+                            ${t.amount > 0 ? '+' : ''}${t.amount.toLocaleString()} XAF
+                        </span>
+                        <span class="text-[9px] font-bold uppercase ${t.status === 'APPROVED' ? 'text-emerald-500' : 'text-amber-500'}">
+                            ● ${t.status}
                         </span>
                     </div>
                 </div>
-            `;
-                    }).join('');
-                } catch (e) {
-                    console.error("Failed to load history:", e);
+            `).join('');
+        });
+
+        // Update local count for the notification badge logic
+        lastKnownHistoryCount = history.length;
+
+    } catch (err) {
+        console.error("History Load Error:", err);
+    }
+}
+
+/* ================= NAVIGATION ================= */
+
+function showView(viewId) {
+    // 1. Handle View Visibility
+    document.querySelectorAll('.view').forEach(v => {
+        v.classList.add('hidden');
+        v.classList.remove('animate-in', 'fade-in');
+    });
+
+    const target = document.getElementById(`view-${viewId}`);
+    if (target) {
+        target.classList.remove('hidden');
+        target.classList.add('animate-in', 'fade-in', 'duration-500');
+    }
+
+    // 2. Handle Navigation State
+    document.querySelectorAll('.nav-item').forEach(n => {
+        n.classList.remove('text-emerald-400', 'opacity-100');
+        n.classList.add('opacity-40');
+    });
+
+    const activeNav = document.getElementById(`nav-${viewId}`);
+    if (activeNav) {
+        activeNav.classList.add('text-emerald-400', 'opacity-100');
+        activeNav.classList.remove('opacity-40');
+    }
+
+    // 3. Auto-load data based on view
+    if (viewId === 'history' || viewId === 'home') loadHistory();
+}
+
+/* ================= LIVE NOTIFICATIONS ================= */
+
+function startLiveNotifications() {
+    stopLiveNotifications();
+    
+    // Initial fetch to set the baseline
+    loadHistory();
+
+    notifInterval = setInterval(async () => {
+        if (!userData || !userData.id) return;
+
+        try {
+            const res = await fetch(`/api/user/history/${userData.id}`);
+            const history = await res.json();
+
+            const badge = document.getElementById('notif-badge');
+            
+            // Only show badge if history count has increased (New Transaction!)
+            if (history.length > lastKnownHistoryCount) {
+                if (badge) {
+                    badge.classList.remove('hidden');
+                    badge.classList.add('animate-bounce'); // Visual alert
                 }
+                // Refresh data in background
+                loadHistory(); 
             }
+        } catch (e) {
+            console.log("Notification check failed silently");
+        }
+    }, 10000); // Check every 10 seconds
+}
 
-            function copyRefLink() {
-                const link = `${window.location.origin}${window.location.pathname}?ref=${userData.id}`;
-                const dummy = document.createElement("input");
-                document.body.appendChild(dummy);
-                dummy.value = link;
-                dummy.select();
-                document.execCommand("copy");
-                document.body.removeChild(dummy);
-                Swal.fire({ title: 'Link Copied', icon: 'success', toast: true, position: 'top-end', timer: 2000, showConfirmButton: false });
-            }
+function stopLiveNotifications() {
+    if (notifInterval) clearInterval(notifInterval);
+    notifInterval = null;
+}
 
-            async function submitWithdraw() {
-                const amount = document.getElementById('wd-amount').value;
-                const method = document.getElementById('wd-method').value;
-                const account = document.getElementById('wd-account').value;
+function toggleNotifications() {
+    const panel = document.getElementById('notif-panel');
+    const badge = document.getElementById('notif-badge');
+    
+    if (panel.classList.contains('translate-x-full')) {
+        panel.classList.remove('translate-x-full');
+        if (badge) {
+            badge.classList.add('hidden');
+            badge.classList.remove('animate-bounce');
+        }
+        loadHistory(); // Refresh when opening
+    } else {
+        panel.classList.add('translate-x-full');
+    }
+}
 
-                if (amount < 1000) return Swal.fire('Error', 'Min 1,000 XAF', 'warning');
+/* ================= LOGOUT ================= */
 
-                const res = await fetch('/api/withdraw', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ userId: userData.id, amount, method, account })
-                });
-                if (res.ok) {
-                    Swal.fire('Requested', 'Funds will arrive soon.', 'success');
-                    checkSession();
-                    loadHistory();
-                }
-            }
+function logoutUser() {
+    Swal.fire({
+        title: 'Sign Out?',
+        text: "You will need to login again to access your earnings.",
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#10b981',
+        cancelButtonColor: '#1e293b',
+        confirmButtonText: 'Logout',
+        background: '#0f172a',
+        color: '#fff'
+    }).then((result) => {
+        if (result.isConfirmed) {
+            localStorage.clear();
+            stopLiveNotifications();
+            window.location.reload();
+        }
+    });
+}
 
-            window.onload = () => {
-                showView('home');
-                checkSession();
-            };
+/* ================= UTILS ================= */
 
-            function toggleNotifications() {
-                const panel = document.getElementById('notif-panel');
-                const isHidden = panel.classList.contains('hidden');
+function copyRefLink() {
+    const link = `${window.location.origin}/join?ref=${userData.username || userData.id}`;
+    navigator.clipboard.writeText(link).then(() => {
+        Swal.fire({
+            toast: true,
+            position: 'top-end',
+            icon: 'success',
+            title: 'Referral Link Copied',
+            showConfirmButton: false,
+            timer: 2000,
+            background: '#0f172a',
+            color: '#fff'
+        });
+    });
+}
 
-                if (isHidden) {
-                    panel.classList.remove('hidden');
-                    // Small delay to allow the removal of 'hidden' before animating
-                    setTimeout(() => panel.classList.remove('translate-x-full'), 10);
-                    loadUserHistory();
-                    document.getElementById('notif-badge').classList.add('hidden');
-                } else {
-                    panel.classList.add('translate-x-full');
-                    setTimeout(() => panel.classList.add('hidden'), 300);
-                }
-            }
+function copyNumber() {
+    const num = document.getElementById('payment-number')?.innerText || "678899829";
+    navigator.clipboard.writeText(num).then(() => {
+        Swal.fire({
+            toast: true,
+            position: 'top-end',
+            icon: 'success',
+            title: 'Number Copied: ' + num,
+            showConfirmButton: false,
+            timer: 2000,
+            background: '#0f172a',
+            color: '#fff'
+        });
+    });
+}
 
-            async function loadUserHistory() {
-                const uid = localStorage.getItem('vig_uid');
-                if (!uid) return;
+/* ================= INIT ================= */
 
-                try {
-                    const res = await fetch(`/api/user/history/${uid}`);
-                    const history = await res.json();
-                    const container = document.getElementById('notif-list');
-
-                    if (history.length === 0) {
-                        container.innerHTML = '<p class="text-center text-slate-600 text-xs py-20">No transactions yet.</p>';
-                        return;
-                    }
-
-                    container.innerHTML = history.map(item => {
-                        const isApproved = item.status === 'APPROVED';
-                        const isPayment = item.type === 'PAYMENT';
-
-                        return `
-            <div class="liquid-glass p-4 rounded-2xl border-l-2 ${isApproved ? 'border-emerald-500' : 'border-amber-500'} animate-in slide-in-from-right-4 duration-300">
-                <div class="flex justify-between items-start mb-2">
-                    <span class="text-[8px] font-black uppercase px-2 py-0.5 rounded bg-white/5 text-slate-400">
-                        ${new Date(item.createdAt).toLocaleDateString()}
-                    </span>
-                    <span class="text-[9px] font-bold ${isApproved ? 'text-emerald-500' : 'text-amber-500'}">
-                        ● ${item.status}
-                    </span>
-                </div>
-                <p class="text-xs font-bold text-white mb-1">
-                    ${isPayment ? 'Account Activation' : 'Funds Withdrawal'}
-                </p>
-                <p class="text-sm font-black ${isPayment ? 'text-emerald-400' : 'text-slate-300'}">
-                    ${isPayment ? '+' : '-'}${item.amount.toLocaleString()} XAF
-                </p>
-            </div>
-            `;
-                    }).reverse().join('');
-                } catch (e) {
-                    console.error("History fetch error:", e);
-                }
-            }
+window.onload = () => {
+    // Default to home view
+    showView('home');
+    
+    // Check if user is logged in
+    if (localStorage.getItem('vig_uid')) {
+        checkSession();
+        startLiveNotifications();
+    } else {
+        // Show auth gate if no session
+        document.getElementById('auth-gate')?.classList.remove('hidden');
+        document.getElementById('app-content')?.classList.add('hidden');
+    }
+};
         </script>
 </body>
 

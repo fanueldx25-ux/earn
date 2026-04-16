@@ -253,19 +253,34 @@
         }
 
         async function addTask() {
-            const title = document.getElementById('t-title').value;
-            const reward = document.getElementById('t-reward').value;
-            const link = document.getElementById('t-link').value;
-            if (!title || !reward || !link) return;
-            const res = await fetch('/api/admin/add-task', {
+            const title = document.getElementById('t-title').value.trim();
+            const reward = document.getElementById('t-reward').value.trim();
+            const link = document.getElementById('t-link').value.trim();
+            const rewardInt = parseInt(reward, 10);
+
+            if (!title) {
+                Swal.fire('Invalid Input', 'Please enter a valid task title.', 'warning');
+                return;
+            }
+            if (!reward || isNaN(rewardInt) || rewardInt <= 0) {
+                Swal.fire('Invalid Input', 'Please enter a valid positive reward amount.', 'warning');
+                return;
+            }
+            if (!link || !/^https?:\/\/.+/i.test(link)) {
+                Swal.fire('Invalid Input', 'Please enter a valid URL link (must start with http:// or https://).', 'warning');
+                return;
+            }
+            
+            const res = await fetch('/api/admin/tasks', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ title, reward: parseInt(reward), link })
+                body: JSON.stringify({ title, reward: rewardInt, link })
             });
+            
             if (res.ok) {
                 Swal.fire('Deployed', 'Task is live', 'success');
-                loadData();
                 ['t-title', 't-reward', 't-link'].forEach(id => document.getElementById(id).value = '');
+                loadData();
             }
         }
 

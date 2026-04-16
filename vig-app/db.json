@@ -1,74 +1,61 @@
 {
   "users": [
     {
-      "id": "VIG-IIVEZD",
+      "id": "VIG-L1UI",
       "name": "Fanuel DX",
-      "username": "fanuel@gmail.com",
-      "email": "fanuel",
-      "password": "$2b$10$iwGnMYS6313MaQhEfjQFDeo2K7wnBntCx7L6mKGdb1CzGk6zJafBi",
-      "balance": 0,
-      "isActivated": true,
-      "refBy": null,
-      "completedTasks": [
-        "t1"
-      ],
-      "createdAt": "2026-04-15T14:58:11.149Z"
-    },
-    {
-      "id": "VIG-A3SJ",
-      "name": "Fanuel DX",
-      "username": "fanueldx@gmail.com",
-      "email": "fanueldx",
+      "username": "fanuel6l@gmail.com",
+      "email": "fanueldx25 ",
       "password": "12345",
       "balance": 500,
       "isActivated": true,
       "refBy": null,
       "completedTasks": [
-        "t1"
+        "t2"
       ],
-      "createdAt": "2026-04-15T15:00:58.636Z"
-    },
-    {
-      "id": "VIG-K3ZA",
-      "name": "Fanuel DX",
-      "username": "fanuel6l@gmail.com",
-      "email": "fanueldx44",
-      "password": "12345",
-      "balance": 0,
-      "isActivated": true,
-      "refBy": null,
-      "completedTasks": [],
-      "createdAt": "2026-04-16T09:27:23.587Z"
+      "createdAt": "2026-04-16T10:53:46.879Z"
     }
   ],
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "t1",
+      "title": "Join our WhatsApp Channel",
+      "reward": 500,
+      "link": "https://whatsapp.com"
+    },
+    {
+      "id": "t2",
+      "title": "Follow VIG on Facebook",
+      "reward": 500,
+      "link": "https://facebook.com"
+    }
+  ],
   "transactions": [
     {
-      "id": "TX1776265272706",
-      "userId": "VIG-A3SJ",
+      "id": "TX1776336875058",
+      "userId": "VIG-L1UI",
       "type": "PAYMENT",
       "amount": 2500,
-      "txRef": "12456",
+      "txRef": "955354402018892908",
       "status": "APPROVED",
-      "createdAt": "2026-04-15T15:01:12.706Z"
+      "createdAt": "2026-04-16T10:54:35.058Z"
     },
     {
-      "id": "TK1776265918875",
-      "userId": "VIG-A3SJ",
+      "id": "TX1776336879756",
+      "userId": "VIG-L1UI",
+      "type": "PAYMENT",
+      "amount": 2500,
+      "txRef": "955354402018892908",
+      "status": "DECLINED",
+      "createdAt": "2026-04-16T10:54:39.756Z"
+    },
+    {
+      "id": "TK1776337018486",
+      "userId": "VIG-L1UI",
       "type": "TASK_REWARD",
-      "title": "Join WhatsApp Channel",
+      "title": "Follow VIG on Facebook",
       "amount": 500,
       "status": "APPROVED",
-      "createdAt": "2026-04-15T15:11:58.875Z"
-    },
-    {
-      "id": "TX1776331667476",
-      "userId": "VIG-K3ZA",
-      "type": "PAYMENT",
-      "amount": 2500,
-      "txRef": "123456789",
-      "status": "APPROVED",
-      "createdAt": "2026-04-16T09:27:47.476Z"
+      "createdAt": "2026-04-16T10:56:58.486Z"
     }
   ]
 }
