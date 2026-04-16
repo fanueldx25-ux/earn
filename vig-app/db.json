@@ -27,6 +27,18 @@
         "t1"
       ],
       "createdAt": "2026-04-15T15:00:58.636Z"
+    },
+    {
+      "id": "VIG-K3ZA",
+      "name": "Fanuel DX",
+      "username": "fanuel6l@gmail.com",
+      "email": "fanueldx44",
+      "password": "12345",
+      "balance": 0,
+      "isActivated": true,
+      "refBy": null,
+      "completedTasks": [],
+      "createdAt": "2026-04-16T09:27:23.587Z"
     }
   ],
   "tasks": [],
@@ -48,6 +60,15 @@
       "amount": 500,
       "status": "APPROVED",
       "createdAt": "2026-04-15T15:11:58.875Z"
+    },
+    {
+      "id": "TX1776331667476",
+      "userId": "VIG-K3ZA",
+      "type": "PAYMENT",
+      "amount": 2500,
+      "txRef": "123456789",
+      "status": "APPROVED",
+      "createdAt": "2026-04-16T09:27:47.476Z"
     }
   ]
 }
